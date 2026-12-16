@@ -1,8 +1,8 @@
 name: Build and deploy
 
 # Every push and pull request is linted and built.
-# Pushes to main also publish the static site to the gh-pages branch,
-# which GitHub Pages serves at https://<user>.github.io/<repo>/.
+# Pushes to main are deployed to GitHub Pages. This needs
+# Settings → Pages → Build and deployment → Source: "GitHub Actions".
 on:
   push:
     branches: [main]
@@ -13,15 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # to push the gh-pages branch
-      pages: write # to request a Pages build
     env:
       # Served from /<repo>/ by default. For a custom domain set the repository
       # variables BASE_PATH to "/" and SITE_URL to the domain.
@@ -37,22 +34,23 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
-      - name: Publish to gh-pages
+      - run: touch out/.nojekyll
+      - name: Upload site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        working-directory: out
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          touch .nojekyll
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
-      # Pushes made with GITHUB_TOKEN don't start a Pages build on their own.
-      - name: Request Pages build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

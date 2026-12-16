@@ -55,9 +55,11 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
 
 ### GitHub Pages (live)
 
-The site is live at **https://harshnmishra01.github.io/portfolio/**. Pages serves the `gh-pages` branch.
+The site is live at **https://harshnmishra01.github.io/portfolio/**.
 
-The **Build and deploy** workflow lints and builds every push and PR. On pushes to `main`, it also rebuilds the static site and force-pushes it to `gh-pages`. Don't edit `gh-pages` by hand.
+The **Build and deploy** workflow lints and builds every push and PR. On pushes to `main`, it deploys with `actions/deploy-pages`. That needs **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. While the source is "Deploy from a branch" (`gh-pages`), the deploy job fails. In that case, publish by hand: build with `NEXT_PUBLIC_BASE_PATH=/portfolio`, then push the contents of `out/`, plus an empty `.nojekyll` file, to `gh-pages`. Once the source is GitHub Actions, the `gh-pages` branch can be deleted.
+
+Every build writes its commit into `<meta name="build-sha">`, so you can check which version is live.
 
 For a custom domain, set two repository variables: `BASE_PATH` to `/` and `SITE_URL` to your domain, for example `https://harshmishra.dev`. Then add the domain under Settings → Pages.
 
