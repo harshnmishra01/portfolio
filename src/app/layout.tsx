@@ -54,6 +54,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  // Which commit is live; set by the deploy workflow.
+  other: { "build-sha": process.env.NEXT_PUBLIC_BUILD_SHA || "local" },
 };
 
 export const viewport: Viewport = {

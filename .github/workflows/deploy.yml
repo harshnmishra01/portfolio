@@ -21,11 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # to push the gh-pages branch
+      pages: write # to request a Pages build
     env:
       # Served from /<repo>/ by default. For a custom domain set the repository
       # variables BASE_PATH to "/" and SITE_URL to the domain.
       NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
       NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      NEXT_PUBLIC_BUILD_SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -48,3 +50,9 @@ jobs:
           git add -A
           git commit -q -m "Deploy ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+      # Pushes made with GITHUB_TOKEN don't start a Pages build on their own.
+      - name: Request Pages build
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
