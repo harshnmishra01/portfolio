@@ -6,7 +6,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pipeline } from "@/content/site";
 
 const STEP_MS = 1300;
-const HOLD_MS = 2600;
 
 const noopSubscribe = () => () => {};
 /** False during server render and hydration, true afterwards, so the first client render matches the HTML. */
@@ -28,8 +27,8 @@ export function Pipeline() {
   const current = reduce ? n : step;
 
   useEffect(() => {
-    if (reduce || !inView) return;
-    const t = setTimeout(() => setStep((s) => (s >= n ? 0 : s + 1)), step >= n ? HOLD_MS : STEP_MS);
+    if (reduce || !inView || step >= n) return;
+    const t = setTimeout(() => setStep((s) => s + 1), STEP_MS);
     return () => clearTimeout(t);
   }, [step, inView, reduce, n]);
 
@@ -44,19 +43,19 @@ export function Pipeline() {
       className="relative rounded-[1.75rem] border border-line-2 bg-card p-2 shadow-[0_1px_0_#fff_inset,0_30px_60px_-30px_rgba(60,45,25,0.25)]"
     >
       <div className="rounded-[1.35rem] border border-line bg-paper/60">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+        <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-3.5">
           <div className="flex items-center gap-2" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-line-2" />
             <span className="h-2.5 w-2.5 rounded-full bg-line-2" />
             <span className="h-2.5 w-2.5 rounded-full bg-line-2" />
           </div>
-          <p className="truncate font-mono text-xs text-ink-2">{pipeline.title}</p>
+          <p className="min-w-0 break-words font-mono text-xs text-ink-2">{pipeline.title}</p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-live/30 bg-live-50 px-2.5 py-1 font-mono text-[0.7rem] text-live">
             <span className="relative flex h-1.5 w-1.5">
               <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-live" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live" />
             </span>
-            prod
+            demo
           </span>
         </div>
 
@@ -76,7 +75,7 @@ export function Pipeline() {
             {pipeline.steps.map((s, i) => {
               const state = i < current ? "done" : i === current ? "active" : "todo";
               return (
-                <li key={s.key} className="relative flex gap-4 py-1.5">
+                <li key={s.key} className="relative flex gap-3 py-1.5">
                   <span
                     className={`relative z-10 mt-0.5 grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full border text-[0.625rem] transition-colors duration-300 ${
                       state === "done"
@@ -104,11 +103,15 @@ export function Pipeline() {
               );
             })}
           </ol>
-          <div className="mt-4 flex items-center justify-between border-t border-dashed border-line-2 pt-3 font-mono text-[0.72rem]">
+          <div className="mt-4 flex min-h-14 items-center justify-between border-t border-dashed border-line-2 pt-3 font-mono text-[0.72rem]">
             <span className={done ? "text-live" : "text-ink-3"} aria-live="off">
-              {done ? "✓ run complete" : `running step ${current + 1}/${n}`}
+              {done ? "✓ walkthrough complete" : `step ${current + 1}/${n}`}
             </span>
-            <span className="text-ink-3">next run: tomorrow</span>
+            {done && !reduce ? (
+              <button type="button" className="min-h-11 text-signal-ink underline" onClick={() => setStep(0)}>
+                Replay
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

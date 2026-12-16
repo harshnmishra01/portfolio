@@ -35,10 +35,10 @@ function SpecSheet({ project }: { project: Project }) {
           <motion.div
             key={row.k}
             variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
-            className="grid grid-cols-[6.5rem_1fr] gap-3"
+            className="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-3"
           >
             <dt className="text-signal-ink">{row.k}</dt>
-            <dd className="text-ink-2">{row.v}</dd>
+            <dd className="min-w-0 wrap-anywhere text-ink-2">{row.v}</dd>
           </motion.div>
         ))}
       </motion.dl>
@@ -65,7 +65,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         ref={ref}
         onPointerMove={onPointerMove}
         aria-labelledby={`${project.slug}-title`}
-        className="group relative overflow-hidden rounded-[2rem] border border-line-2 bg-card p-6 sm:p-10 lg:p-12 [--sx:50%] [--sy:0%]"
+        className="group relative overflow-hidden rounded-[2rem] border border-line-2 bg-card p-5 sm:p-8 [--sx:50%] [--sy:0%]"
       >
         {/* Pointer spotlight */}
         <div
@@ -73,8 +73,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(520px_circle_at_var(--sx)_var(--sy),var(--color-signal-50),transparent_70%)]"
         />
 
-        <div className={`relative grid gap-10 lg:grid-cols-12 lg:gap-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
-          <div className="lg:col-span-7">
+        <div className={`relative grid gap-6 lg:grid-cols-12 lg:gap-10 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+          <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-sm text-ink-3">{String(index + 1).padStart(2, "0")}</span>
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs ${STATUS_STYLE[project.status.kind]}`}>
@@ -83,7 +83,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 ) : null}
                 {project.status.label}
               </span>
-              <span className="label">{project.year}</span>
+              {project.year ? <span className="label">{project.year}</span> : null}
             </div>
 
             <p className="label mt-6">{project.kicker}</p>
@@ -92,7 +92,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </h3>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2">{project.summary}</p>
 
-            <ul className="mt-7 space-y-3">
+            <ul className="mt-4 space-y-2">
               {project.highlights.map((h, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-ink-2">
                   <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" />
@@ -101,7 +101,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               ))}
             </ul>
 
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tech stack">
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
               {project.stack.map((t) => (
                 <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-ink-2">
                   {t}
@@ -109,7 +109,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               ))}
             </ul>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               {project.repo ? (
                 <Magnetic>
                   <a
@@ -125,6 +125,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   </a>
                 </Magnetic>
               ) : null}
+              {project.evidence ? (
+                <a href={project.evidence.url} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-signal-ink underline underline-offset-4">
+                  {project.evidence.label}
+                  <ArrowUpRight size={15} aria-hidden />
+                </a>
+              ) : null}
               {project.repoNote ? (
                 <span className="inline-flex items-center gap-2 text-sm text-ink-3">
                   <Lock size={14} aria-hidden />
@@ -135,13 +141,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
           </div>
 
-          <motion.div style={{ y: panelY }} className="lg:col-span-5 lg:self-center">
-            <SpecSheet project={project} />
+          <motion.div style={{ y: panelY }} className="min-w-0 lg:col-span-5 lg:self-center">
+            <details className="lg:hidden">
+              <summary className="cursor-pointer py-3 font-medium text-signal-ink">Technical details</summary>
+              <SpecSheet project={project} />
+            </details>
+            <div className="hidden lg:block">
+              <SpecSheet project={project} />
+            </div>
             {project.command ? (
               <div className="mt-4 rounded-[1.1rem] border border-line bg-paper/70 p-3 pl-4">
-                <p className="label mb-2">Try it, no install</p>
+                <p className="label mb-2">Run with npx</p>
                 <div className="flex items-center gap-3">
-                  <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[0.78rem] text-ink">
+                  <code className="min-w-0 flex-1 wrap-anywhere font-mono text-[0.78rem] text-ink">
                     <span className="select-none text-signal-ink">$ </span>
                     {project.command}
                   </code>
@@ -158,14 +170,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   return (
-    <section id="work" aria-labelledby="work-title" className="bg-paper-2/60 py-24 md:py-36">
+    <section id="work" aria-labelledby="work-title" className="bg-paper-2/60 py-14 md:py-20">
       <div className="container-x">
         <SectionHeading
           id="work-title"
-          index="04"
+          index="02"
           label="Selected work"
-          title="Things I built that do real work."
-          intro="Each project says where it stands: in production, open source, or partly live. Company and private code is marked as such; the rest links to GitHub."
+          title="Engineering projects"
+          intro="Explore the reporting queries in FinTrack, follow a daily funding search or inspect the tests behind a pull request review tool."
         />
 
         <div className="space-y-6 md:space-y-8">
@@ -174,7 +186,7 @@ export function Projects() {
           ))}
         </div>
 
-        <div className="mt-24">
+        <div className="mt-12">
           <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <h3 className="font-display text-4xl text-ink sm:text-5xl">More on GitHub</h3>

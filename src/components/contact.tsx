@@ -2,25 +2,12 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Download, Phone } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { site } from "@/content/site";
 import { asset } from "@/lib/paths";
 import { CopyButton } from "./copy-button";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { Magnetic, Reveal, SplitWords } from "./motion-primitives";
-
-/** Current time in India, so people know when a reply is likely. Renders only on the client. */
-function IstClock() {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
-    const tick = () => setNow(f.format(new Date()));
-    tick();
-    const t = setInterval(tick, 30_000);
-    return () => clearInterval(t);
-  }, []);
-  return <span className="tabular-nums">{now ?? "--:--"}</span>;
-}
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null);
@@ -38,32 +25,32 @@ export function Contact() {
       <div className="container-x">
         <motion.div
           style={{ scale }}
-          className="relative overflow-hidden rounded-[2.25rem] border border-line-2 bg-card px-6 py-16 sm:px-12 md:py-24 lg:px-16"
+          className="relative overflow-hidden rounded-[2.25rem] border border-line-2 bg-card px-4 py-10 sm:px-12 md:py-16 lg:px-16"
         >
           <div aria-hidden className="dot-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_60%)]" />
           <div className="relative">
             <p className="label mb-6 flex items-center gap-3">
-              <span className="text-signal-ink">06</span>
+              <span className="text-signal-ink">05</span>
               <span aria-hidden className="h-px w-10 bg-line-2" />
               Contact
             </p>
-            <h2 id="contact-title" className="max-w-4xl font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.95] text-ink">
-              <SplitWords text="Have a backend that needs to run on its own?" />
+            <h2 id="contact-title" className="max-w-4xl font-display text-[clamp(2.25rem,6vw,5rem)] leading-[0.95] text-ink">
+              <SplitWords text="Open to backend engineering roles" />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-2">
-                Whether it&apos;s a role, a project or a question about something I built, email or call me.
+                I’m interested in backend and SDE 1 opportunities involving Python APIs, data pipelines and AI applications. Get in touch to discuss a role or a project.
               </p>
             </Reveal>
 
-            <Reveal delay={0.3} className="mt-12 flex flex-wrap items-center gap-3">
-              <Magnetic strength={0.2}>
+            <Reveal delay={0.3} className="mt-7 flex flex-wrap items-center gap-3">
+              <Magnetic className="min-w-0 max-w-full" strength={0.2}>
                 <a
                   href={`mailto:${site.email}`}
-                  className="group inline-flex items-center gap-3 rounded-full border border-signal bg-signal-50 py-3 pl-6 pr-3 text-[clamp(1rem,2.4vw,1.5rem)] font-medium text-signal-ink transition-colors hover:bg-signal-100"
+                  className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-signal bg-signal-50 py-3 pl-3 pr-3 sm:pl-6 text-[clamp(1rem,2.4vw,1.5rem)] font-medium text-signal-ink transition-colors hover:bg-signal-100"
                 >
-                  {site.email}
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-signal/50 bg-card transition-transform duration-300 group-hover:rotate-45">
+                  <span className="min-w-0 wrap-anywhere">{site.email}</span>
+                  <span className="hidden h-10 w-10 place-items-center sm:grid rounded-full border border-signal/50 bg-card transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight size={18} aria-hidden />
                   </span>
                 </a>
@@ -81,7 +68,7 @@ export function Contact() {
               </a>
             </Reveal>
 
-            <div className={`mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${links.length > 1 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-3">
               {links.map((l) => (
                 <a
                   key={l.label}
@@ -115,18 +102,7 @@ export function Contact() {
                 </span>
                 <ArrowUpRight size={16} aria-hidden className="text-ink-3 transition-transform group-hover:translate-y-0.5 group-hover:text-ink" />
               </a>
-              <div className="flex items-center gap-3 bg-card p-5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-live" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-live" />
-                </span>
-                <span>
-                  <span className="block font-medium text-ink">
-                    <IstClock /> IST
-                  </span>
-                  <span className="block text-sm text-ink-3">My local time (UTC+5:30)</span>
-                </span>
-              </div>
+
             </div>
           </div>
         </motion.div>

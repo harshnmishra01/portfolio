@@ -2,7 +2,8 @@
 
 import { motion, useScroll, useSpring } from "motion/react";
 import { useRef } from "react";
-import { experience } from "@/content/site";
+import { asset } from "@/lib/paths";
+import { experience, site } from "@/content/site";
 import { Reveal } from "./motion-primitives";
 import { SectionHeading } from "./section-heading";
 
@@ -12,14 +13,14 @@ export function Experience() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="py-24 md:py-36">
+    <section id="experience" aria-labelledby="experience-title" className="py-14 md:py-20">
       <div className="container-x">
         <SectionHeading
           id="experience-title"
-          index="03"
+          index="01"
           label="Experience"
-          title="From intern to SDE, shipping at S2."
-          intro="One year as an intern alongside my final year at college, then full-time since July 2025. Before that, I led my college's cybersecurity club."
+          title="Backend engineering at S2"
+          intro="I joined S2 during my final year at IIIT Bhubaneswar and moved into a full-time engineering role in July 2025."
         />
 
         <ol ref={listRef} className="relative">
@@ -30,9 +31,13 @@ export function Experience() {
             className="absolute bottom-0 left-[0.4375rem] top-2 w-px origin-top bg-signal md:left-[calc(25%+0.4375rem)]"
           />
 
-          {experience.map((job) => (
+          {experience.filter((job) => job.org === site.current.company).map((job) => (
             <li key={job.org} className="relative grid gap-4 pb-16 pl-10 last:pb-0 md:grid-cols-[1fr_3fr] md:gap-0 md:pl-0">
-              <Reveal className="md:pr-10 md:text-right">
+              <Reveal id="about" className="md:pr-10 md:text-right">
+                <picture className="mb-4 block w-28 overflow-hidden rounded-2xl md:ml-auto md:w-full md:max-w-52">
+                  <source type="image/webp" srcSet={asset("/images/harsh-480.webp")} />
+                  <img src={asset("/images/harsh-960.jpg")} alt={site.name} width={960} height={1200} loading="lazy" />
+                </picture>
                 <p className="font-display text-3xl leading-tight text-ink md:text-4xl">{job.org}</p>
                 {job.context ? <p className="mt-1 text-sm text-ink-3">{job.context}</p> : null}
               </Reveal>

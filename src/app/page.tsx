@@ -1,14 +1,11 @@
-import { About } from "@/components/about";
 import { Achievements } from "@/components/achievements";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
 import { Nav } from "@/components/nav";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
-import { Stats } from "@/components/stats";
 import { projects, site, skills } from "@/content/site";
 
 /** schema.org Person + WebSite, so search engines can tie the site to Harsh's profiles. */
@@ -58,12 +55,9 @@ export default function Home() {
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Marquee />
-        <About />
-        <Stats />
-        <Skills />
         <Experience />
         <Projects />
+        <Skills />
         <Achievements />
         <Contact />
       </main>

@@ -1,6 +1,6 @@
 # Harsh Mishra — Portfolio
 
-Personal site for Harsh Mishra, backend engineer at S2. It's a single page with these sections: hero, about, skills, experience, projects, achievements and contact. It also has a one-page résumé PDF built from the same content.
+Personal site for Harsh Mishra, backend engineer at S2. It's a single page with these sections: hero, experience, engineering projects, skills, education and achievements, and contact. It also has a one-page résumé PDF built from the same content.
 
 **Stack:** Next.js 16 (App Router, static export) · React 19 · Tailwind CSS 4 · Motion (Framer Motion) · TypeScript. There is no server and no client-side data fetching: `npm run build` writes plain HTML, CSS and JS to `out/`.
 
@@ -19,7 +19,7 @@ Node 20.9 or newer. To regenerate the résumé PDF (`npm run resume`), you need 
 
 ## Editing content
 
-All text lives in **[`src/content/site.ts`](src/content/site.ts)**: profile links, about, stats, skills, experience, projects and achievements. Components only render it. Change the facts there and both the site and the résumé update.
+Shared content lives in **[`src/content/site.ts`](src/content/site.ts)**: profile links, skills, experience, projects and achievements. The portfolio and résumé generator use these shared facts.
 
 - **Links and contact:** email, phone, GitHub and LinkedIn are at the top of `site.ts`. They feed the nav, hero, contact section, JSON-LD and résumé.
 - **Résumé PDF:** after editing content, run `npm run resume` and commit `public/resume/Harsh_Mishra_Resume.pdf`. The script lays out a one-page A4 résumé from the same data, so the two never disagree. To use a hand-made résumé instead, replace that file.
@@ -31,10 +31,10 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
 
 - **Visual identity:** a light theme only, with warm paper `#f7f5f0`, ink `#14161b` and a single vermilion "signal" accent. The type pairs Instrument Serif for display, Geist for UI and Geist Mono for technical labels. The recurring motif is the terminal or spec sheet: the hero replays the real pipeline of the funding-research agent, and each project has a spec sheet that types itself in.
 - **Motion:** headline text reveals out of a mask, and sections reveal on scroll. Other effects include:
-  - scroll-linked parallax on the portrait, project panels and hero;
+  - scroll-linked parallax on project panels and the hero;
   - a scroll progress bar and timeline;
   - magnetic buttons, a pointer spotlight on project cards and a pointer-tracking dot grid;
-  - a shared-layout pill in the nav and skill tabs, and count-up stats.
+  - a shared-layout pill in the nav and skill tabs.
 - **Accessibility:**
   - Every animation respects `prefers-reduced-motion` (`MotionConfig reducedMotion="user"` plus CSS fallbacks).
   - There's a skip link and visible focus rings, and the skill tabs follow the WAI-ARIA tabs pattern, including arrow keys.
