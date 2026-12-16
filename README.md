@@ -21,7 +21,7 @@ Node 20.9 or newer. To regenerate the résumé PDF (`npm run resume`), you need 
 
 All text lives in **[`src/content/site.ts`](src/content/site.ts)**: profile links, about, stats, skills, experience, projects and achievements. Components only render it. Change the facts there and both the site and the résumé update.
 
-- **LinkedIn:** set `site.linkedin` to your profile URL. It then shows in the hero, contact section, JSON-LD and résumé.
+- **Links and contact:** email, phone, GitHub and LinkedIn are at the top of `site.ts`. They feed the nav, hero, contact section, JSON-LD and résumé.
 - **Résumé PDF:** after editing content, run `npm run resume` and commit `public/resume/Harsh_Mishra_Resume.pdf`. The script lays out a one-page A4 résumé from the same data, so the two never disagree. To use a hand-made résumé instead, replace that file.
 - **Photo:** `public/images/harsh-{480,960}.webp` and `harsh-960.jpg`, cropped 4:5.
 
@@ -42,7 +42,7 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
   - Split-text animations keep a plain-text copy for screen readers, and text colours meet WCAG AA contrast.
 - **SEO:** the site has:
   - metadata with Open Graph and Twitter card;
-  - a build-time Open Graph image (`src/app/opengraph-image.tsx`);
+  - an Open Graph and Twitter image (`src/app/opengraph-image.png`);
   - `schema.org` Person and WebSite JSON-LD;
   - `sitemap.xml`, `robots.txt` and a canonical URL.
 - **Performance:**
@@ -53,12 +53,11 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
 
 ## Deploy
 
-### GitHub Pages (workflow included)
+### GitHub Pages (live)
 
-1. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. Push to `main`, or re-run the **Build and deploy** workflow. The site will be served at `https://harshnmishra01.github.io/portfolio/`.
+The site is live at **https://harshnmishra01.github.io/portfolio/**. Pages serves the `gh-pages` branch.
 
-The workflow lints and builds every push and PR. It deploys only from `main`, and only once Pages is enabled. Until then, the deploy job is skipped.
+The **Build and deploy** workflow lints and builds every push and PR. On pushes to `main`, it also rebuilds the static site and force-pushes it to `gh-pages`. Don't edit `gh-pages` by hand.
 
 For a custom domain, set two repository variables: `BASE_PATH` to `/` and `SITE_URL` to your domain, for example `https://harshmishra.dev`. Then add the domain under Settings → Pages.
 
