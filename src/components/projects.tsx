@@ -186,7 +186,7 @@ export function Projects() {
           index="02"
           label="Selected work"
           title="Engineering projects"
-          intro="Explore the reporting queries in FinTrack, follow a daily funding search or inspect the tests behind a pull request review tool."
+          intro="Try routing six trains through a shared network in Switchyard, then explore the backend systems and developer tools I’ve built."
         />
 
         <div className="space-y-6 md:space-y-8">

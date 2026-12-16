@@ -28,11 +28,11 @@ const html = `<!doctype html>
 <style>
   @page { size: A4; margin: 9.5mm 12mm; }
   * { box-sizing: border-box; }
-  body { font: 10pt/1.36 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #14161b; margin: 0; }
+  body { font: 9.5pt/1.26 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #14161b; margin: 0; }
   h1 { font: 600 21pt/1 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -0.2pt; }
   .sub { margin-top: 4pt; color: #383d48; }
   .sub a { color: #a33412; text-decoration: none; }
-  h2 { font-size: 8.7pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #a33412; margin: 9pt 0 3.5pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #c9c1b1; }
+  h2 { font-size: 8.7pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #a33412; margin: 7pt 0 3pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #c9c1b1; }
   .row { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
   .muted { color: #575d6b; }
   .date { color: #575d6b; white-space: nowrap; font-size: 8.6pt; }
@@ -54,7 +54,7 @@ const html = `<!doctype html>
   ${s2.roles.map((r) => `<div class="row"><p><b>${esc(r.title)}</b>, S2</p><p class="date">${esc(r.period)}</p></div>`).join("")}
   <ul>
     ${s2.points.map((p) => `<li>${esc(p)}</li>`).join("")}
-    ${(s2.projects ?? []).map((p) => `<li><b>${esc(p.name)}:</b> ${esc(p.text)}</li>`).join("")}
+    ${(s2.projects ?? []).map((p) => `<li><b>${p.url ? `<a href="${esc(p.url)}">${esc(p.name)}</a>` : esc(p.name)}</b> ${esc(p.text)}</li>`).join("")}
   </ul>
   <div class="row" style="margin-top:6pt"><p><b>${esc(infosec.roles[0].title)}</b>, Infosec Society, IIIT Bhubaneswar</p><p class="date">${esc(infosec.roles[0].period)}</p></div>
   <ul><li>${esc(infosec.points.join(" "))}</li></ul>
@@ -62,7 +62,7 @@ const html = `<!doctype html>
   <h2>Projects</h2>
   ${resumeProjects
     .map(
-      (p) => `<div class="proj"><div class="row"><p><b>${esc(p.name)}</b> <span class="muted">| ${esc(p.stack.slice(0, 4).join(", "))}</span></p><p class="date">${esc(p.status.label)}</p></div>
+      (p) => `<div class="proj"><div class="row"><p><b>${esc(p.name)}</b> <span class="muted">| ${esc(p.stack.slice(0, 4).join(", "))}</span></p><p class="date">${p.slug === "switchyard" && p.evidence ? `<a href="${esc(p.evidence.url)}">${esc(p.status.label)}</a>` : esc(p.status.label)}</p></div>
       ${p.repo ? `<p class="muted"><a style="color:inherit;text-decoration:none" href="${p.repo}">${esc(p.repo.replace("https://", ""))}</a></p>` : ""}
       <ul>${p.highlights.slice(0, 2).map((h) => `<li>${esc(h)}</li>`).join("")}</ul></div>`,
     )

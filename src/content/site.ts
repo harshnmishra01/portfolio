@@ -10,7 +10,7 @@ export const site = {
   role: "Python & Django Backend Engineer",
   tagline: "Backend Software Engineer",
   description:
-    "Explore Harsh Mishra’s Python and Django APIs, PostgreSQL reporting, FastAPI pipelines and open-source developer tools, including code and CI results.",
+    "Explore Harsh Mishra’s backend engineering work, from WagonEye’s computer vision pipeline at S2 to Switchyard’s interactive rail scheduling demo.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://harshnmishra01.github.io/portfolio").replace(/\/$/, ""),
   email: "harshnmishra01@gmail.com",
   phone: { display: "+91 95341 17011", tel: "+919534117011" },
@@ -45,7 +45,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "SDE 1 at S2 · Full-time since July 2025",
-  lead: "I build Django REST APIs and PostgreSQL reporting tools at S2. I contributed to RailOps as it grew from 200 to 5,000 active users. I also run a daily funding research pipeline on Google Cloud.",
+  lead: "I build backend systems for railway operations. My latest product at S2 is WagonEye, where I built the entire backend and machine learning pipeline. I also contributed to RailOps as it grew from 200 to 5,000 active users.",
   stack: "Python · Django · PostgreSQL · FastAPI",
 };
 
@@ -80,13 +80,13 @@ export const skills: SkillGroup[] = [
   },
   {
     name: "Data & AI",
-    items: ["Selenium", "RapidFuzz", "Pydantic", "Gemini", "Groq", "MCP"],
-    usedIn: "Selenium collects RailMadad feedback. The funding pipeline validates model output with Pydantic and matches similar records with RapidFuzz.",
+    items: ["DETR", "YOLOv8", "Amazon Rekognition", "RapidFuzz", "Pydantic", "Gemini", "Groq", "MCP"],
+    usedIn: "For WagonEye, I used DETR for object detection, YOLOv8 for train classification and Amazon Rekognition for optical character recognition (OCR).",
   },
   {
     name: "Cloud & operations",
-    items: ["AWS EC2", "GCP Compute Engine", "Docker Compose", "systemd", "Datadog", "Grafana"],
-    usedIn: "I deploy and monitor S2 services on AWS and GCP. A systemd timer schedules the funding pipeline on a GCP VM.",
+    items: ["AWS EC2", "Amazon RDS", "Amazon S3", "GCP Compute Engine", "Docker Compose", "systemd", "Datadog", "Grafana"],
+    usedIn: "WagonEye stores raw images and videos in Amazon S3 and uses PostgreSQL on Amazon RDS. A systemd timer schedules the funding pipeline on a GCP VM.",
   },
   {
     name: "Developer tools",
@@ -101,14 +101,14 @@ export type Experience = {
   context?: string;
   roles: Role[];
   points: string[];
-  projects?: { name: string; text: string }[];
+  projects?: { name: string; text: string; url?: string; latest?: boolean }[];
   tags: string[];
 };
 
 export const experience: Experience[] = [
   {
     org: "S2",
-    context: "Railway operations and data automation",
+    context: "Railway operations, computer vision and automation",
     roles: [
       { title: "Software Developer (SDE 1)", period: "Jul 2025 – Present" },
       { title: "Software Developer Intern", period: "Jun 2024 – Jun 2025" },
@@ -121,19 +121,21 @@ export const experience: Experience[] = [
     ],
     projects: [
       {
-        name: "RailOps",
-        text: "Contributed to the staff tracking and customer feedback platform as it grew from 200 to 5,000 active users.",
+        name: "WagonEye",
+        latest: true,
+        url: "https://suvidhaen.com/wagoneye",
+        text: "I built the complete backend and ML pipeline. I used DETR for object detection, YOLOv8 to classify trains and Amazon Rekognition for OCR. I stored raw images and videos in Amazon S3 and ran PostgreSQL on Amazon RDS.",
       },
       {
-        name: "S2Analytica",
-        text: "Automated collection of RailMadad feedback with scheduled Selenium jobs that supply operational dashboards.",
+        name: "RailOps",
+        text: "Contributed to the staff tracking and customer feedback platform as it grew from 200 to 5,000 active users.",
       },
       {
         name: "Funding research",
         text: "I built and now operate a daily Python pipeline that extracts, validates and ranks funding opportunities for the team.",
       },
     ],
-    tags: ["Python", "Django", "PostgreSQL", "Selenium", "AWS", "GCP", "Datadog", "Grafana"],
+    tags: ["Python", "Django", "PostgreSQL", "DETR", "YOLOv8", "AWS", "GCP", "Datadog", "Grafana"],
   },
   {
     org: "Infosec Society",
@@ -171,6 +173,36 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "switchyard",
+    name: "Switchyard",
+    kicker: "Rail scheduling · Multi-agent pathfinding",
+    status: { kind: "built", label: "Live demo" },
+    summary: "Two trains can each take the shortest route and still collide. I built an interactive planner that finds when to wait and when to take a detour to minimise total travel time.",
+    highlights: [
+      "Compare independent BFS routes with joint A* and Conflict-Based Search (CBS) on an editable 17-station network.",
+      "Run searches in worker threads and save schedules for replay with a local Node.js API and SQLite.",
+    ],
+    stack: ["JavaScript", "Node.js", "SQLite", "Web Workers", "GitHub Actions"],
+    repo: "https://github.com/harshnmishra01/switchyard",
+    evidence: { label: "Try the live planner", url: "https://harshnmishra01.github.io/switchyard/" },
+    study: {
+      title: "Why a two-tick detour wins",
+      paragraphs: [
+        "In Central crossing, the three shortest routes add up to 14 train-ticks. At tick 3, two trains reach station D together. Sending one around the loop avoids the collision and brings the total to 16.",
+        "CBS tries each train in turn as the one that must avoid the conflict. It replans only that train’s route and considers the lowest-cost schedule first.",
+        "I checked joint A* against an independent solver on 432 small problems, then compared CBS with joint A* on 144 more.",
+      ],
+      link: { label: "Explore the solver tests", url: "https://github.com/harshnmishra01/switchyard/tree/main/test" },
+    },
+    spec: [
+      { k: "scenario", v: "Six-train exchange" },
+      { k: "solo BFS", v: "24 train-ticks · collision" },
+      { k: "CBS", v: "29 train-ticks · conflict-free" },
+      { k: "last arrival", v: "Tick 8" },
+      { k: "objective", v: "Minimise the sum of arrival times" },
+    ],
+  },
   {
     slug: "fintrack",
     study: {

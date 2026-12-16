@@ -82,9 +82,14 @@ export function Experience() {
                         delay={0.06 * i}
                         className="group rounded-2xl border border-line bg-card p-5 transition-colors hover:border-signal/60"
                       >
-                        <p className="flex items-center gap-2 font-medium text-ink">
+                        <p className="flex flex-wrap items-center gap-2 font-medium text-ink">
                           <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-signal transition-transform group-hover:scale-150" />
-                          {p.name}
+                          {p.url ? (
+                            <a className="text-signal-ink underline underline-offset-4" href={p.url}>
+                              {p.name}<span aria-hidden> ↗</span>
+                            </a>
+                          ) : p.name}
+                          {p.latest ? <span className="label text-signal-ink">Latest product</span> : null}
                         </p>
                         <p className="mt-2 text-[0.94rem] leading-relaxed text-ink-2">{p.text}</p>
                       </Reveal>
