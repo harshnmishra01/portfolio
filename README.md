@@ -29,7 +29,7 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
 
 ## Design
 
-- **Visual identity:** a light theme only, with warm paper `#f7f5f0`, ink `#14161b` and a single vermilion "signal" accent. The type pairs Instrument Serif for display, Geist for UI and Geist Mono for technical labels. The recurring motif is the terminal or spec sheet: the hero replays the real pipeline of the funding-research agent, and each project has a spec sheet that types itself in.
+- **Visual identity:** a light theme only, with warm paper `#f7f5f0`, ink `#14161b` and a single vermilion "signal" accent. The type pairs Instrument Serif for display, Geist for UI and Geist Mono for technical labels. The recurring motif is the terminal or spec sheet: the hero replays the real pipeline of the funding-research agent, and each project has a compact technical summary.
 - **Motion:** headline text reveals out of a mask, and sections reveal on scroll. Other effects include:
   - scroll-linked parallax on project panels and the hero;
   - a scroll progress bar and timeline;
@@ -42,7 +42,7 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
   - Split-text animations keep a plain-text copy for screen readers, and text colours meet WCAG AA contrast.
 - **SEO:** the site has:
   - metadata with Open Graph and Twitter card;
-  - an Open Graph and Twitter image (`src/app/opengraph-image.png`);
+  - an Open Graph and Twitter image (`src/app/opengraph-image.png`, regenerate with `node scripts/build-preview.mts` on Node 23.6+);
   - `schema.org` Person and WebSite JSON-LD;
   - `sitemap.xml`, `robots.txt` and a canonical URL.
 - **Performance:**
