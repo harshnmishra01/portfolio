@@ -153,6 +153,11 @@ export type Project = {
   name: string;
   kicker: string;
   year?: string;
+  study?: {
+    title: string;
+    paragraphs: string[];
+    link?: { label: string; url: string };
+  };
   evidence?: { label: string; url: string };
   status: { kind: ProjectStatus; label: string };
   summary: string;
@@ -168,6 +173,15 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "fintrack",
+    study: {
+      title: "How 51 queries became one",
+      paragraphs: [
+        "The recent activity feed displays each record’s category and creator. The original query joined the category, but reading the creator’s name triggered another lookup for each record.",
+        "Fetching both relations with select_related lets the serializer read those names from the same query. On SQLite, 1, 10 and 50 synthetic records took 2, 11 and 51 queries respectively before the change. Each took one query afterwards.",
+        "This benchmark counts database calls during retrieval and serialization. It excludes authentication and makes no claim about production response times.",
+      ],
+      link: { label: "Benchmark and regression tests", url: "https://github.com/harshnmishra01/zorvyn/pull/1" },
+    },
     name: "FinTrack API",
     kicker: "Financial reporting · Django REST Framework",
     status: { kind: "built", label: "Take-home assignment" },
@@ -189,6 +203,15 @@ export const projects: Project[] = [
   },
   {
     slug: "funding-agent",
+    study: {
+      title: "How a funding notice gets ranked",
+      paragraphs: [
+        "The same scheme can appear on several portals with slightly different titles. Ranking each page independently would give the team duplicate leads.",
+        "I use a keyword filter before model extraction to reduce unnecessary calls. The trade-off is that a notice with unfamiliar wording can be missed. A fallback provider helps with availability, while Pydantic checks the output structure.",
+        "A correctly formatted record can still describe an ineligible scheme. Explicit eligibility rules check the extracted facts. RapidFuzz suggests similar entries and merge rules decide which to combine before scoring.",
+        "The team gets a ranked sheet and an email report. Keeping the score separate from the model means the same structured inputs and rules produce the same ranking score.",
+      ],
+    },
     name: "Funding-Research Agent",
     kicker: "Data procurement · LLM extraction",
     year: "2026",
@@ -198,7 +221,7 @@ export const projects: Project[] = [
     highlights: [
       "A keyword filter limits model calls to relevant pages. Gemini extracts fields, with Groq as a fallback.",
       "Pydantic checks the record structure. Separate rules check eligibility and assign a deterministic score so the model does not decide the ranking.",
-      "RapidFuzz identifies similar records for merging. The pipeline archives expired schemes and sends an HTML report.",
+      "The pipeline archives expired schemes and sends an HTML report.",
     ],
     stack: ["Python", "Gemini", "Groq", "Pydantic", "RapidFuzz", "SQLite", "Google Sheets API", "GCP", "systemd"],
     repoNote: "Company project at S2, code is private",
@@ -241,6 +264,14 @@ export const projects: Project[] = [
   },
   {
     slug: "job-search-agent",
+    study: {
+      title: "When two job feeds list the same role",
+      paragraphs: [
+        "Two boards can assign different IDs to the same opening. I combine source identifiers, canonical application URLs and similarity checks to reconcile listings from multiple feeds.",
+        "An opening can also disappear between runs. The discovery stage checks application links and drops dead ones. The indexed count describes the collection, not a guarantee that every job is still open.",
+        "Discovery runs daily. The separate matching and document generation stage remains inactive, so there are no live matching results to report.",
+      ],
+    },
     name: "AI Job Search Agent",
     kicker: "Multi-source ingestion · FastAPI",
     year: "2026",
@@ -267,7 +298,8 @@ export const projects: Project[] = [
 export const moreProjects = [
   {
     name: "Flodo Task Manager",
-    text: "Take-home assignment. A nullable foreign key gives each task at most one direct blocker. The Flutter client disables blocked tasks. The API rejects a completed task as a new blocker.",
+    tests: "https://github.com/harshnmishra01/Flodo-AI-Assignment/pull/13",
+    text: "Flutter and Django take-home project with one optional blocker per task. The linked API review covers cycles, blocked completion and reopening tasks in 13 tests.",
     stack: ["Django REST Framework", "SQLite", "Flutter"],
     repo: "https://github.com/harshnmishra01/Flodo-AI-Assignment",
   },

@@ -76,11 +76,12 @@ export function Nav() {
         }`}
       >
         <nav aria-label="Primary" className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
-          <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name}, back to top`}>
+          <a href="#top" className="group flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-full border border-ink font-display text-lg leading-none transition-colors group-hover:border-signal group-hover:text-signal-ink">
               hm
             </span>
-            <span className="hidden text-sm font-medium tracking-tight sm:block">{site.name}</span>
+            <span className="sr-only text-sm font-medium tracking-tight sm:not-sr-only">{site.name}</span>
+            <span className="sr-only">Back to top</span>
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">

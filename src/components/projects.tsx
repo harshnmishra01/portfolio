@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<ProjectStatus, string> = {
   built: "border-line-2 bg-paper text-ink-2",
 };
 
-/** The project's key facts as a terminal-style spec sheet that types itself in. */
+/** The project's key facts as a terminal-style spec sheet. */
 function SpecSheet({ project }: { project: Project }) {
   return (
     <div className="rounded-[1.35rem] border border-line bg-paper/70 font-mono text-[0.8rem]">
@@ -24,24 +24,14 @@ function SpecSheet({ project }: { project: Project }) {
         <Terminal size={14} aria-hidden />
         <span className="truncate">{project.slug}.spec</span>
       </div>
-      <motion.dl
-        className="space-y-2 p-4 sm:p-5"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-        transition={{ staggerChildren: 0.07, delayChildren: 0.2 }}
-      >
+      <dl className="space-y-2 p-4 sm:p-5">
         {project.spec.map((row) => (
-          <motion.div
-            key={row.k}
-            variants={{ hidden: { opacity: 0, x: -10 }, show: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
-            className="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-3"
-          >
+          <div key={row.k} className="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-3">
             <dt className="text-signal-ink">{row.k}</dt>
             <dd className="min-w-0 wrap-anywhere text-ink-2">{row.v}</dd>
-          </motion.div>
+          </div>
         ))}
-      </motion.dl>
+      </dl>
     </div>
   );
 }
@@ -62,6 +52,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal y={48}>
       <article
+        id={project.slug}
         ref={ref}
         onPointerMove={onPointerMove}
         aria-labelledby={`${project.slug}-title`}
@@ -73,7 +64,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(520px_circle_at_var(--sx)_var(--sy),var(--color-signal-50),transparent_70%)]"
         />
 
-        <div className={`relative grid gap-6 lg:grid-cols-12 lg:gap-10 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+        <div className={`relative grid gap-3 lg:grid-cols-12 lg:gap-10 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
           <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-sm text-ink-3">{String(index + 1).padStart(2, "0")}</span>
@@ -90,9 +81,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <h3 id={`${project.slug}-title`} className="mt-2 font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1] text-ink">
               {project.name}
             </h3>
-            <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-ink-2">{project.summary}</p>
+            <p className="mt-4 max-w-2xl text-pretty text-base sm:text-lg leading-relaxed text-ink-2">{project.summary}</p>
 
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-2 text-[0.95rem] sm:text-base">
               {project.highlights.map((h, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-ink-2">
                   <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-signal" />
@@ -100,6 +91,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 </li>
               ))}
             </ul>
+
+            {project.study ? (
+              <details className="mt-5 rounded-2xl border border-line bg-paper/70 px-4">
+                <summary className="cursor-pointer py-3 font-medium text-signal-ink">
+                  {project.study.title}
+                </summary>
+                <div className="space-y-3 pb-4 leading-relaxed text-ink-2">
+                  {project.study.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {project.study.link ? (
+                    <a className="inline-flex min-h-11 items-center text-signal-ink underline underline-offset-4" href={project.study.link.url}>
+                      {project.study.link.label}
+                    </a>
+                  ) : null}
+                </div>
+              </details>
+            ) : null}
 
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
               {project.stack.map((t) => (
@@ -204,12 +213,12 @@ export function Projects() {
           </Reveal>
           <ul className="grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-2">
             {moreProjects.map((p, i) => (
-              <Reveal as="li" key={p.name} delay={0.05 * i} className="bg-card">
+              <Reveal as="li" key={p.name} delay={0.05 * i} className="flex flex-col bg-card">
                 <a
                   href={p.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col gap-4 p-6 transition-colors hover:bg-signal-50/60 sm:p-8"
+                  className="group flex flex-1 flex-col gap-4 p-6 transition-colors hover:bg-signal-50/60 sm:p-8"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <h4 className="text-xl font-semibold tracking-tight text-ink">{p.name}</h4>
@@ -221,6 +230,11 @@ export function Projects() {
                   <p className="mt-auto font-mono text-xs text-ink-3">{p.stack.join(" · ")}</p>
                   <span className="sr-only">View {p.name} on GitHub (opens in a new tab)</span>
                 </a>
+                {p.tests ? (
+                  <a className="mx-6 mb-4 inline-flex min-h-11 items-center text-sm font-medium text-signal-ink underline underline-offset-4 sm:mx-8" href={p.tests}>
+                    Review dependency tests
+                  </a>
+                ) : null}
               </Reveal>
             ))}
           </ul>
