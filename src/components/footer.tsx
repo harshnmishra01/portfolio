@@ -11,7 +11,7 @@ export function Footer() {
             Harsh<span className="text-signal">.</span>
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-3">
-            {site.tagline} Built with Next.js, Tailwind CSS and Motion. Every fact here is from my résumé or my public repositories.
+            {site.tagline} · Python, Django and PostgreSQL
           </p>
         </div>
         <div className="flex flex-col gap-6 md:items-end">

@@ -1,19 +1,19 @@
 "use client";
 
 import { motion } from "motion/react";
-import { achievements, achievementsFootnote } from "@/content/site";
+import { achievements } from "@/content/site";
 import { Reveal } from "./motion-primitives";
 import { SectionHeading } from "./section-heading";
 
 export function Achievements() {
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="pb-16 pt-24 md:pb-20 md:pt-36">
+    <section id="achievements" aria-labelledby="achievements-title" className="bg-paper-2/60 py-14 md:py-20">
       <div className="container-x">
         <SectionHeading
           id="achievements-title"
-          index="05"
-          label="Achievements"
-          title="A few things I'm proud of."
+          index="04"
+          label="Background"
+          title="Education and achievements"
         />
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -35,9 +35,6 @@ export function Achievements() {
             </Reveal>
           ))}
         </ul>
-        <Reveal>
-          <p className="label mt-8">{achievementsFootnote}</p>
-        </Reveal>
       </div>
     </section>
   );

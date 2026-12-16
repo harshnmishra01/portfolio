@@ -106,13 +106,6 @@
     background-size: 22px 22px;
   }
 
-  .marquee-track {
-    animation: marquee 38s linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
   .caret::after {
     content: "";
     display: inline-block;
@@ -122,15 +115,6 @@
     vertical-align: -0.15em;
     background: var(--color-signal);
     animation: blink 1.1s steps(1) infinite;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -156,7 +140,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
   .caret::after,
   .pulse-ring {
     animation: none !important;

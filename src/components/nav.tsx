@@ -30,8 +30,9 @@ function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
+const ids = nav.map((n) => n.id);
+
 export function Nav() {
-  const ids = nav.map((n) => n.id);
   const active = useActiveSection(ids);
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
@@ -129,7 +130,7 @@ export function Nav() {
             <a
               href={asset(site.resumePath)}
               download
-              className="hidden items-center gap-2 rounded-full border border-signal bg-signal-50 px-4 py-2 text-sm font-medium text-signal-ink transition-colors hover:bg-signal-100 sm:inline-flex"
+              className="inline-flex items-center gap-2 rounded-full border border-signal bg-signal-50 px-4 py-2 text-sm font-medium text-signal-ink transition-colors hover:bg-signal-100"
             >
               <Download size={15} aria-hidden />
               Résumé

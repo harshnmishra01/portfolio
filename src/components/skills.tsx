@@ -33,17 +33,17 @@ export function Skills() {
   const group = skills[active];
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="bg-paper-2/60 py-24 md:py-36">
+    <section id="skills" aria-labelledby="skills-title" className="py-14 md:py-20">
       <div className="container-x">
         <SectionHeading
           id="skills-title"
-          index="02"
+          index="03"
           label="Skills"
-          title="Tools I reach for, and where I used them."
-          intro="Python and PostgreSQL are home. Everything else is in service of shipping backends, pipelines and agents that hold up in production."
+          title="Technical skills"
+          intro="Select a skill group to see where I’ve used it."
         />
 
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <div
             role="tablist"
             aria-label="Skill groups"
