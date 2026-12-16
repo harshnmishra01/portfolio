@@ -2,11 +2,17 @@
 
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Check } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pipeline } from "@/content/site";
 
 const STEP_MS = 1300;
 const HOLD_MS = 2600;
+
+const noopSubscribe = () => () => {};
+/** False during server render and hydration, true afterwards, so the first client render matches the HTML. */
+function useHydrated() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
 
 /**
  * A step-by-step replay of the funding-research agent's daily run.
@@ -15,7 +21,8 @@ const HOLD_MS = 2600;
 export function Pipeline() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
-  const reduce = useReducedMotion();
+  const hydrated = useHydrated();
+  const reduce = useReducedMotion() && hydrated;
   const n = pipeline.steps.length;
   const [step, setStep] = useState(0);
   const current = reduce ? n : step;

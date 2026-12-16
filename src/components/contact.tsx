@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { asset } from "@/lib/paths";
@@ -30,7 +30,7 @@ export function Contact() {
 
   const links = [
     { href: site.github, label: "GitHub", sub: `@${site.githubHandle}`, icon: <GitHubIcon size={18} /> },
-    ...(site.linkedin ? [{ href: site.linkedin, label: "LinkedIn", sub: "Connect", icon: <LinkedInIcon size={17} /> }] : []),
+    ...(site.linkedin ? [{ href: site.linkedin, label: "LinkedIn", sub: `in/${site.linkedinHandle}`, icon: <LinkedInIcon size={17} /> }] : []),
   ];
 
   return (
@@ -52,7 +52,7 @@ export function Contact() {
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-2">
-                Whether it&apos;s a role, a project or a question about something I built, email is the best way to reach me.
+                Whether it&apos;s a role, a project or a question about something I built, email or call me.
               </p>
             </Reveal>
 
@@ -69,6 +69,16 @@ export function Contact() {
                 </a>
               </Magnetic>
               <CopyButton value={site.email} label="Copy email address" className="h-12 w-12" />
+            </Reveal>
+            <Reveal delay={0.35}>
+              <a
+                href={`tel:${site.phone.tel}`}
+                className="mt-5 inline-flex min-h-11 items-center gap-2.5 text-lg text-ink-2 underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
+              >
+                <Phone size={17} aria-hidden />
+                <span className="sr-only">Call </span>
+                {site.phone.display}
+              </a>
             </Reveal>
 
             <div className={`mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${links.length > 1 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>

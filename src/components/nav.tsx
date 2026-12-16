@@ -5,7 +5,7 @@ import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { asset } from "@/lib/paths";
-import { GitHubIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 
 function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | null>(null);
@@ -115,6 +115,17 @@ export function Nav() {
             >
               <GitHubIcon />
             </a>
+            {site.linkedin ? (
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile (opens in a new tab)"
+                className="hidden h-10 w-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-card hover:text-ink sm:grid"
+              >
+                <LinkedInIcon size={17} />
+              </a>
+            ) : null}
             <a
               href={asset(site.resumePath)}
               download
@@ -192,6 +203,16 @@ export function Nav() {
               >
                 <GitHubIcon size={16} /> GitHub <ArrowUpRight size={14} aria-hidden />
               </a>
+              {site.linkedin ? (
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-card px-5 py-3 text-sm font-medium"
+                >
+                  <LinkedInIcon size={15} /> LinkedIn <ArrowUpRight size={14} aria-hidden />
+                </a>
+              ) : null}
             </div>
           </motion.div>
         ) : null}

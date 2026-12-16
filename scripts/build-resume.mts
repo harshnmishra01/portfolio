@@ -29,7 +29,7 @@ const skillLine = (name: string) => skills.find((g) => g.name === name)!.items.j
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${esc(site.name)} | Résumé</title>
 <style>
-  @page { size: A4; margin: 11mm 13mm; }
+  @page { size: A4; margin: 9.5mm 12mm; }
   * { box-sizing: border-box; }
   body { font: 9pt/1.33 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #14161b; margin: 0; }
   h1 { font: 600 21pt/1 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -0.2pt; }
@@ -47,9 +47,8 @@ const html = `<!doctype html>
   .proj { margin-top: 4pt; }
 </style></head><body>
   <h1>${esc(site.name)}</h1>
-  <p class="sub">Backend Software Engineer · <a href="mailto:${site.email}">${site.email}</a> · <a href="${site.github}">github.com/${site.githubHandle}</a> · <a href="${site.url}/">${esc(site.url.replace(/^https?:\/\//, ""))}</a>${
-    site.linkedin ? ` · <a href="${site.linkedin}">LinkedIn</a>` : ""
-  }</p>
+  <p class="sub">Backend Software Engineer · <a href="mailto:${site.email}">${site.email}</a> · <a href="tel:${site.phone.tel}">${esc(site.phone.display)}</a></p>
+  <p class="sub" style="margin-top:2pt"><a href="${site.github}">github.com/${site.githubHandle}</a> · <a href="${site.linkedin}">linkedin.com/in/${site.linkedinHandle}</a> · <a href="${site.url}/">${esc(site.url.replace(/^https?:\/\//, ""))}</a></p>
 
   <h2>Summary</h2>
   <p>Backend software engineer at S2 (one-year internship, full-time since July 2025) building Python, Django and FastAPI services, PostgreSQL data systems and AWS/GCP deployments. Builds and runs LLM-backed data procurement agents in daily production, with validated outputs, fallbacks and deterministic scoring.</p>

@@ -13,10 +13,11 @@ export const site = {
     "Harsh Mishra is a backend engineer at S2 building Python, Django and FastAPI services, PostgreSQL data systems and LLM agents that run in daily production.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://harshnmishra01.github.io/portfolio").replace(/\/$/, ""),
   email: "harshnmishra01@gmail.com",
+  phone: { display: "+91 95341 17011", tel: "+919534117011" },
   github: "https://github.com/harshnmishra01",
   githubHandle: "harshnmishra01",
-  /** Add your LinkedIn profile URL here to show it in the nav, contact and footer. */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/codedharsh/",
+  linkedinHandle: "codedharsh",
   resumePath: "/resume/Harsh_Mishra_Resume.pdf",
   current: { title: "Software Developer (SDE 1)", company: "S2", since: "Jul 2025" },
   keywords: [

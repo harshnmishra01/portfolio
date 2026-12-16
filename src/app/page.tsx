@@ -23,6 +23,7 @@ function JsonLd() {
         name: site.name,
         url: `${site.url}/`,
         email: `mailto:${site.email}`,
+        telephone: site.phone.tel,
         image: `${site.url}/images/harsh-960.jpg`,
         jobTitle: site.current.title,
         worksFor: { "@type": "Organization", name: site.current.company },
