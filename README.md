@@ -57,7 +57,9 @@ Every claim on the site comes from Harsh's résumé or a public repository's REA
 
 The site is live at **https://harshnmishra01.github.io/portfolio/**.
 
-The **Build and deploy** workflow lints and builds every push and PR. On pushes to `main`, it deploys with `actions/deploy-pages`. That needs **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. While the source is "Deploy from a branch" (`gh-pages`), the deploy job fails. In that case, publish by hand: build with `NEXT_PUBLIC_BASE_PATH=/portfolio`, then push the contents of `out/`, plus an empty `.nojekyll` file, to `gh-pages`. Once the source is GitHub Actions, the `gh-pages` branch can be deleted.
+The **Build and deploy** workflow lints and builds every push and PR. On pushes to `main`, it deploys the build with `actions/deploy-pages`. Nothing else is needed: push to `main` and the site updates in about two minutes.
+
+The `gh-pages` branch only exists because it was used to turn Pages on. You can set **Settings → Pages → Source** to **GitHub Actions** and delete the branch.
 
 Every build writes its commit into `<meta name="build-sha">`, so you can check which version is live.
 
